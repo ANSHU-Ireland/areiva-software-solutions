@@ -1,6 +1,0 @@
-{
-  "installCommand": "cd project && npm ci",
-  "buildCommand": "cd project && npm run build",
-  "outputDirectory": "project/dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}
