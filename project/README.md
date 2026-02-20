@@ -159,9 +159,12 @@ This is a static SPA and can be hosted on any static host.
 This repo’s app lives in the `project/` subfolder. In Vercel:
 
 1. Import the Git repo
-2. Set **Root Directory** to `project`
-3. Set **Build Command** to `npm run build` (default)
-4. Set **Output Directory** to `dist` (default for Vite)
+2. Either:
+  - Leave **Root Directory** as the repo root (recommended) — this repo includes a root `vercel.json` that builds `project/` automatically, OR
+  - Set **Root Directory** to `project` (also works)
+3. If you set Root Directory to `project`, use:
+  - **Build Command**: `npm run build`
+  - **Output Directory**: `dist`
 5. Add environment variables:
   - `VITE_SUPABASE_URL`
   - `VITE_SUPABASE_ANON_KEY`
