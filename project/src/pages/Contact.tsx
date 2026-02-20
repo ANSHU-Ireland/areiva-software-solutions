@@ -1,6 +1,6 @@
 import { useState, FormEvent } from 'react';
 import { Mail, MapPin, CheckCircle } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
@@ -16,11 +16,20 @@ export default function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
+    setErrorMessage(null);
+
+    if (!supabase) {
+      setSubmitStatus('error');
+      setErrorMessage('Contact form is currently unavailable. Please email us directly.');
+      setIsSubmitting(false);
+      return;
+    }
 
     try {
       const { error } = await supabase
@@ -41,6 +50,7 @@ export default function Contact() {
     } catch (error) {
       console.error('Error submitting form:', error);
       setSubmitStatus('error');
+      setErrorMessage('Something went wrong. Please try again or email us directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -140,6 +150,13 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {!isSupabaseConfigured && (
+                    <div className="card bg-neutral-04 border border-neutral-03/20">
+                      <p className="text-neutral-02 text-sm">
+                        The contact form is temporarily unavailable. Please email us directly.
+                      </p>
+                    </div>
+                  )}
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div>
                       <label
@@ -260,14 +277,14 @@ export default function Contact() {
                   {submitStatus === 'error' && (
                     <div className="card bg-red-900/20 border border-red-500/20">
                       <p className="text-red-400 text-sm">
-                        Something went wrong. Please try again or email us directly.
+                        {errorMessage ?? 'Something went wrong. Please try again or email us directly.'}
                       </p>
                     </div>
                   )}
 
                   <button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || !isSupabaseConfigured}
                     className="w-full rounded-lg bg-gradient-01 px-6 py-4 text-base font-semibold text-white shadow-glow hover:shadow-glow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? 'Submitting...' : 'Send Message'}

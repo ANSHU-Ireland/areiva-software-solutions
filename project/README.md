@@ -34,7 +34,7 @@ npm install
 
 ### Configure environment variables
 
-This project requires Supabase env vars at runtime. Create a `.env` file in the `project/` directory:
+Supabase env vars are only required if you want the **Contact** form to submit to Supabase. Create a `.env` file in the `project/` directory:
 
 ```bash
 VITE_SUPABASE_URL="https://YOUR_PROJECT_REF.supabase.co"
@@ -44,7 +44,7 @@ VITE_SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY"
 Notes:
 
 - Vite exposes `VITE_*` variables to the browser bundle — **do not** put secrets in these variables.
-- The app will throw on startup if either variable is missing.
+- If either variable is missing, the site still loads, but the Contact form submission is disabled.
 
 ### Run the dev server
 
